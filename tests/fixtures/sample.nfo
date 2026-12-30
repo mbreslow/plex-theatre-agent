@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<movie>
+  <title>Next to Normal - Local Proshot</title>
+  <originaltitle>Next to Normal</originaltitle>
+  <year>2024</year>
+  <premiered>2024-09-14</premiered>
+  <studio>West End</studio>
+  <plot>A suburban mother struggles with worsening bipolar disorder.</plot>
+  <genre>Musical</genre>
+  <genre>Proshot</genre>
+  <director>Michael Longhurst</director>
+  <set>
+    <name>Next to Normal</name>
+  </set>
+  <actor>
+    <name>Caissie Levy</name>
+    <role>Diana Goodman</role>
+    <thumb>https://stagemedia.me/img/performers/101.jpg</thumb>
+  </actor>
+  <thumb>https://stagemedia.me/img/posters/n2n.jpg</thumb>
+</movie>

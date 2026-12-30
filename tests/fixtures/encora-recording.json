@@ -1,0 +1,44 @@
+{
+  "id": 1118317,
+  "show": "Murder Ballad - Part 1",
+  "tour": "Off-Broadway",
+  "master": "StarCuffedJeans",
+  "date": {
+    "full_date": "2024-12-05",
+    "day_known": true,
+    "month_known": true,
+    "date_variant": "2"
+  },
+  "nft": {
+    "nft_date": "2099-01-01T00:00:00.000000Z",
+    "nft_forever": false
+  },
+  "metadata": {
+    "show_id": 4201,
+    "show_description": "<p>A love triangle gone wrong in <b>New York City</b>.</p><p>Sara &amp; Tom&#039;s story &quot;reignites&quot;.</p>",
+    "recording_type": "video",
+    "media_type": "bootleg"
+  },
+  "cast": [
+    {
+      "performer": { "id": 102, "name": "Will Swenson", "url": null },
+      "character": { "name": "Tom", "order": 2 },
+      "status": null
+    },
+    {
+      "performer": { "id": 101, "name": "Caissie Levy", "url": "https://encora.it/fallback/caissie.jpg" },
+      "character": { "name": "Sara", "order": 1 },
+      "status": null
+    },
+    {
+      "performer": { "id": 102, "name": "Will Swenson", "url": null },
+      "character": { "name": "Bartender", "order": 5 },
+      "status": null
+    },
+    {
+      "performer": { "id": 103, "name": "Rebecca Naomi Jones", "url": null },
+      "character": { "name": "Narrator", "order": 3 },
+      "status": { "abbreviation": "u/s" }
+    }
+  ]
+}

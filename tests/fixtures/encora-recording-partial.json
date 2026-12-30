@@ -1,0 +1,23 @@
+{
+  "id": 999001,
+  "show": "Hadestown",
+  "tour": "Broadway",
+  "master": null,
+  "date": {
+    "full_date": "2023-06-15",
+    "day_known": true,
+    "month_known": true,
+    "date_variant": null
+  },
+  "nft": {
+    "nft_date": "2020-01-01T00:00:00.000000Z",
+    "nft_forever": false
+  },
+  "metadata": {
+    "show_id": 555,
+    "show_description": "",
+    "recording_type": "video",
+    "media_type": null
+  },
+  "cast": []
+}

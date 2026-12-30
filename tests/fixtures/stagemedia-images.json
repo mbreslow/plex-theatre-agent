@@ -1,0 +1,10 @@
+{
+  "performers": [
+    { "id": 101, "url": "https://stagemedia.me/img/performers/101.jpg" },
+    { "id": 102, "url": "https://stagemedia.me/img/performers/102.jpg" }
+  ],
+  "posters": [
+    "https://stagemedia.me/img/posters/4201-main.jpg",
+    "https://stagemedia.me/img/posters/4201-alt.jpg"
+  ]
+}

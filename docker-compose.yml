@@ -1,0 +1,52 @@
+services:
+  encora-provider:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: encora-plex-provider:2.0.0
+    container_name: encora-provider
+    restart: unless-stopped
+    environment:
+      ENCORA_API_KEY: ${ENCORA_API_KEY}
+      STAGEMEDIA_API_KEY: ${STAGEMEDIA_API_KEY}
+      PORT: ${PORT:-8090}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CACHE_TTL: ${CACHE_TTL:-86400}
+      ENCORA_RATE_LIMIT: ${ENCORA_RATE_LIMIT:-30}
+      TITLE_FORMAT: ${TITLE_FORMAT:-{show}}
+      DATE_REPLACE_CHAR: ${DATE_REPLACE_CHAR:-x}
+      ADD_MASTER_AS_DIRECTOR: ${ADD_MASTER_AS_DIRECTOR:-true}
+      CREATE_SHOW_COLLECTIONS: ${CREATE_SHOW_COLLECTIONS:-false}
+      # Optional: enable .encora-<id> sidecars, NFO fallback, and subtitle downloads
+      MEDIA_ROOTS: ${MEDIA_ROOTS:-}
+      SUBTITLES_ENABLED: ${SUBTITLES_ENABLED:-true}
+      SUBTITLES_NAMING_MODE: ${SUBTITLES_NAMING_MODE:-plex}
+      NFO_FALLBACK_ENABLED: ${NFO_FALLBACK_ENABLED:-true}
+    volumes:
+      - ./encora-data:/data
+      # Optional: mount your Theater media library so .encora-<id> sidecars,
+      # .nfo fallback files, and downloaded subtitle sidecars work seamlessly.
+      # Use :ro if you only need sidecar/NFO reading without subtitle writing.
+      # - /path/to/theater/media:/media/theater:rw
+    ports:
+      - "${PORT:-8090}:8090"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8090/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - plex-network
+
+networks:
+  # Attach to the same Docker network as your Plex Media Server container.
+  # Change `external: true` and `name:` to match your existing Plex network.
+  plex-network:
+    driver: bridge

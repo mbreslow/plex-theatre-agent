@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://encora.it/api/subtitles/file/1.srt",
+    "file_type": "SRT",
+    "language": "English",
+    "forced": false
+  },
+  {
+    "url": "https://encora.it/api/subtitles/file/2.ass",
+    "file_type": "ass",
+    "language": "Spanish",
+    "forced": true
+  }
+]
