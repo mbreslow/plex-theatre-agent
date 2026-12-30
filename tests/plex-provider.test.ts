@@ -164,6 +164,30 @@ describe('Plex Custom Metadata Provider HTTP API', () => {
     await app.close();
   });
 
+  it('normalizes double-slash URLs sent by Plex when provider URI has a trailing slash', async () => {
+    const { app } = createTestSetup();
+
+    const matchRes = await app.inject({
+      method: 'POST',
+      url: '//library/metadata/matches',
+      payload: {
+        type: 1,
+        title: 'Murder Ballad {e-1118317}'
+      }
+    });
+    expect(matchRes.statusCode).toBe(200);
+    expect(matchRes.json().MediaContainer.size).toBe(1);
+
+    const metaRes = await app.inject({
+      method: 'GET',
+      url: '//library/metadata/encora-1118317'
+    });
+    expect(metaRes.statusCode).toBe(200);
+    expect(metaRes.json().MediaContainer.Metadata[0].ratingKey).toBe('encora-1118317');
+
+    await app.close();
+  });
+
   it('handles partial Encora API responses and missing optional fields cleanly', async () => {
     const { app } = createTestSetup();
     const res = await app.inject({

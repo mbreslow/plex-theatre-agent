@@ -204,9 +204,17 @@ export function registerPlexRoutes(app: FastifyInstance, deps: RouteDependencies
     return emptyMetadataResponse();
   };
 
-  app.post<{ Body: PlexMatchRequest }>('/library/metadata/matches', async (request) => {
-    return handleMatch(request.body ?? {});
-  });
+  app.post<{ Body: PlexMatchRequest; Querystring: PlexMatchRequest }>(
+    '/library/metadata/matches',
+    async (request) => {
+      const merged: PlexMatchRequest = {
+        ...(request.query ?? {}),
+        ...(request.body ?? {})
+      };
+      app.log.info({ matchRequest: merged }, 'Received Plex match request');
+      return handleMatch(merged);
+    }
+  );
 
   app.get<{ Querystring: PlexMatchRequest }>('/library/metadata/matches', async (request) => {
     return handleMatch(request.query ?? {});

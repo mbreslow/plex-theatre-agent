@@ -29,6 +29,9 @@ export function buildApp(options: BuildAppOptions = {}): BuiltApp {
   const startedAtMs = Date.now();
 
   const app = Fastify({
+    rewriteUrl(req) {
+      return (req.url ?? '/').replace(/\/{2,}/g, '/');
+    },
     logger:
       options.logger === false
         ? false
